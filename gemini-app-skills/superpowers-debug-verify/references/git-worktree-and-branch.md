@@ -30,7 +30,8 @@ Choose the worktree parent directory in this priority order:
 For any project-local directory (`.worktrees` or `worktrees`), verify it is git-ignored **before** creating the worktree:
 
 ```bash
-git check-ignore -q .worktrees 2>/dev/null || git check-ignore -q worktrees 2>/dev/null
+WT_DIR=".worktrees"  # or "worktrees" if that directory already exists
+git check-ignore -q "${WT_DIR%/}/"
 ```
 
 If it is not ignored, add it to `.gitignore` and commit that change first so worktree contents can never be committed accidentally.
@@ -38,7 +39,7 @@ If it is not ignored, add it to `.gitignore` and commit that change first so wor
 Create the worktree on a new branch from the verified base ref:
 
 ```bash
-git worktree add ".worktrees/<branch-name>" -b "<branch-name>" "<base-ref>"
+git worktree add "${WT_DIR%/}/<branch-name>" -b "<branch-name>" "<base-ref>"
 ```
 
 Note: On repositories following CST daily release-train routing, confirm the exact base branch per `opencode-session-ops` before branching.
@@ -63,6 +64,7 @@ Capture workspace paths and branch state before changing directories:
 ```bash
 GIT_DIR=$(cd "$(git rev-parse --git-dir)" 2>/dev/null && pwd -P)
 GIT_COMMON=$(cd "$(git rev-parse --git-common-dir)" 2>/dev/null && pwd -P)
+MAIN_ROOT=$(git worktree list --porcelain | awk '/^worktree /{sub(/^worktree /, ""); print; exit}')
 WORKTREE_PATH=$(git rev-parse --show-toplevel)
 BRANCH=$(git branch --show-current)
 HEAD_SHA=$(git rev-parse HEAD)

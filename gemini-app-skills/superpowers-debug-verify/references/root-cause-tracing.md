@@ -30,7 +30,7 @@ If a stray file, directory, or mutated state appears during a test suite run and
 
 ```bash
 # Example: run test files one by one and stop on the first file that creates <artifact>
-for f in tests/**/*.py; do
+find tests -name '*.py' -print0 | while IFS= read -r -d '' f; do
   rm -rf "<artifact>"
   pytest -q "$f" >/dev/null 2>&1 || true
   if [ -e "<artifact>" ]; then

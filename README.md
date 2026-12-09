@@ -18,12 +18,33 @@ This fork preserves all upstream `obra/superpowers` `skills/*/SKILL.md` files un
 | `superpowers-design-plan` | Ambiguous requirements, feature brainstorming, architecture options, written design specs, multi-step task plans, and worker/reviewer handoff criteria. | Runtime Windows OpenCode control and `so-mcp` ops (`opencode-session-ops`); L0 anti-drift memory anchors (`anti-goal-drift-orchestrator`). |
 | `superpowers-debug-verify` | Bugs, test failures, flaky async tests, TDD feature/fix implementation, pre-completion verification, and Git worktree/branch setup or finish over `@Rmc`. | Pre-implementation design brainstorming (`superpowers-design-plan`); multi-round PR convergence orchestration (`opencode-session-ops`). |
 
+### Upstream 15 Skills -> Gemini App Mapping
+
+| Upstream skill | Gemini App destination | Disposition / notes |
+|---|---|---|
+| `brainstorming` | `superpowers-design-plan` | Adapted in `references/brainstorming.md`; local browser visual companion dropped. |
+| `writing-plans` | `superpowers-design-plan` | Adapted in `references/writing-plans.md` for `@Rmc` execution. |
+| `executing-plans` | `superpowers-design-plan` | Consolidated into `references/orchestration-handoff.md`. |
+| `subagent-driven-development` | `superpowers-design-plan` | Consolidated into `references/orchestration-handoff.md` (`invoke_subagent` / `so-mcp`). |
+| `dispatching-parallel-agents` | `superpowers-design-plan` | Consolidated into `references/orchestration-handoff.md`. |
+| `requesting-code-review` | `superpowers-design-plan` | Consolidated into `references/orchestration-handoff.md`. |
+| `receiving-code-review` | `superpowers-design-plan` | Consolidated into `references/orchestration-handoff.md`. |
+| `systematic-debugging` | `superpowers-debug-verify` | Adapted in `references/systematic-debugging.md` (+ root-cause, defense-in-depth, condition-based-waiting). |
+| `test-driven-development` | `superpowers-debug-verify` | Adapted in `references/test-driven-development.md` and `references/writing-good-tests.md`. |
+| `verification-before-completion` | `superpowers-debug-verify` | Adapted in `references/verification-before-completion.md`. |
+| `using-git-worktrees` | `superpowers-debug-verify` | Adapted in `references/git-worktree-and-branch.md` (pure Git via `@Rmc`). |
+| `finishing-a-development-branch` | `superpowers-debug-verify` | Adapted in `references/git-worktree-and-branch.md` (pure Git via `@Rmc`). |
+| `using-superpowers` | Dropped as standalone skill | Gemini App uses native `lookup_skills` / `get_skill_resources`; tool mapping SSOT lives in `skills/using-superpowers/references/gemini-app-rmc-tools.md`. |
+| `writing-skills` | Dropped | Replaced by Gemini App built-in `skill-creator` / `skill-updater`. |
+| `diagnosing-superpowers` | Dropped | Relies on local CLI session transcripts not applicable to Gemini App. |
+
 ### Validation
 
-Run the standalone validator from the repository root:
+Run the standalone validator and unit test suite from the repository root:
 
 ```bash
 python3 scripts/validate_gemini_app_skills.py
+python3 -m unittest discover -s tests/gemini-app -v
 ```
 
 ---

@@ -77,6 +77,7 @@ EXCLUDES=(
   "/commands/"
   "/docs/"
   "/evals/"
+  "/gemini-app-skills/"
   "/lib/"
   "/scripts/"
   "/tests/"

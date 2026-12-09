@@ -98,7 +98,20 @@ Do not offer "discard" unless the user explicitly asks to throw the work away.
 Only remove worktrees located under `.worktrees/` or `worktrees/`, and always run removal from `MAIN_ROOT`:
 
 ```bash
-git worktree remove "$WORKTREE_PATH" && git worktree prune
+REAL_MAIN=$(cd "$MAIN_ROOT" && pwd -P)
+REAL_WT=$(cd "$WORKTREE_PATH" && pwd -P)
+if [[ -z "$REAL_MAIN" || -z "$REAL_WT" || "$REAL_WT" == "$REAL_MAIN" ]]; then
+  echo "Refusing worktree removal: invalid or main repository path ($REAL_WT)" >&2
+  exit 1
+fi
+case "$REAL_WT" in
+  "$REAL_MAIN/.worktrees/"* | "$REAL_MAIN/worktrees/"*) ;;
+  *)
+    echo "Refusing worktree removal: path is outside .worktrees/ or worktrees/ ($REAL_WT)" >&2
+    exit 1
+    ;;
+esac
+git -C "$REAL_MAIN" worktree remove "$REAL_WT" && git -C "$REAL_MAIN" worktree prune
 ```
 
 If Git refuses removal because of modified or untracked files, **never** add `--force` on your own. Run `git -C "$WORKTREE_PATH" status --porcelain -uall`, show the user the exact uncommitted files, and ask whether to commit them, move them to the main repo root, or delete them.

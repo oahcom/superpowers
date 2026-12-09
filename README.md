@@ -1,5 +1,35 @@
 # Superpowers
 
+## Gemini App + `@Rmc` + `@Chatgpt Session Ops` (`so-mcp`) Adaptation (`oahcom/superpowers`)
+
+This fork preserves all upstream `obra/superpowers` `skills/*/SKILL.md` files untouched for clean upstream synchronization, and adds a dedicated adaptation layer for **Gemini App** paired with **`@Rmc`** (remote machine control) and **`@Chatgpt Session Ops`** (`so-mcp`).
+
+### Adaptation Layout
+
+- `skills/using-superpowers/references/gemini-app-rmc-tools.md` - Harness tool mapping translating Superpowers abstract actions into `@Rmc`, `@Chatgpt Session Ops`, `invoke_subagent`, `lookup_skills` / `get_skill_resources`, and `memory_*` tools, plus explicit boundaries with companion user skills.
+- `gemini-app-skills/superpowers-design-plan/` - Orthogonal multi-file Gemini Skill #1 covering requirement discovery, brainstorming (with zero local browser-server dependency), trade-off comparison, written design specs, bite-sized TDD/YAGNI/DRY implementation plans, and subagent/reviewer handoff standards.
+- `gemini-app-skills/superpowers-debug-verify/` - Orthogonal multi-file Gemini Skill #2 covering 4-phase systematic debugging, root-cause tracing, defense-in-depth, condition-based waiting, strict RED-GREEN-REFACTOR TDD, evidence-first verification before completion, and RMC-based Git worktree and branch lifecycle.
+- `scripts/validate_gemini_app_skills.py` - Zero-dependency Python 3 validator enforcing Gemini Skill frontmatter, line count (< 500), typography, Markdown list spacing, reference integrity, and absence of host-binding leftovers.
+
+### Skill Trigger Boundaries and Companion Alignment
+
+| Skill | Trigger scope | Out of scope (defer to companion skill) |
+|---|---|---|
+| `superpowers-design-plan` | Ambiguous requirements, feature brainstorming, architecture options, written design specs, multi-step task plans, and worker/reviewer handoff criteria. | Runtime Windows OpenCode control and `so-mcp` ops (`opencode-session-ops`); L0 anti-drift memory anchors (`anti-goal-drift-orchestrator`). |
+| `superpowers-debug-verify` | Bugs, test failures, flaky async tests, TDD feature/fix implementation, pre-completion verification, and Git worktree/branch setup or finish over `@Rmc`. | Pre-implementation design brainstorming (`superpowers-design-plan`); multi-round PR convergence orchestration (`opencode-session-ops`). |
+
+### Validation
+
+Run the standalone validator from the repository root:
+
+```bash
+python3 scripts/validate_gemini_app_skills.py
+```
+
+---
+
+## Upstream Superpowers Overview
+
 Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.
 
 ## Table of Contents
